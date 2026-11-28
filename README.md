@@ -52,6 +52,14 @@ Ingests EVSE telemetry continuously, scores every reading against IEC 61851 elec
 ---
 
 ## Project Structure
+- `.github/workflows/`
+- `data/`
+- `src/`
+- `tests/`
+- `Dockerfile`
+- `README.md`
+- `main.py`
+- `requirements.txt`
 
 ---
 
