@@ -57,22 +57,47 @@ Ingests EVSE telemetry continuously, scores every reading against IEC 61851 elec
 
 ## Key Technical Decisions
 
-**Decoupled architecture**, 4 independent modules each with a single responsibility and its own test suite, so a fault in one module cannot silently corrupt the rest.
+**Decoupled architecture**, 4 independent modules each with a single responsibility and its own test file. Mirrors production data pipeline design patterns used in industrial IoT monitoring systems.
 
-**IEC 61851 compliance**, fault thresholds (overvoltage >250V, overcurrent >32A, critical temperature >70°C) are mapped directly from the IEC 61851 standard, so alerts reflect real electrical safety limits.
+**IEC 61851 compliance**, fault thresholds (overvoltage >250V, overcurrent >32A, critical temperature >75°C) are based on the international standard for EV conductive charging systems, not arbitrary values.
 
-**Coverage-gated CI/CD**, GitHub Actions enforces a minimum 80% test coverage threshold. Any push that drops below 80% fails the build.
+**Coverage-gated CI/CD**, GitHub Actions enforces a minimum 80% test coverage threshold. Any push that drops below it fails the pipeline automatically. This ensures the codebase is always in a verified, testable state.
 
-**SQL-first data layer**, all analytics (per-station averages, fault counts, alert history) are computed with SQL aggregation queries, not in-memory Python loops, which keeps the pipeline fast and auditable.
+**SQL-first data layer**, all analytics (per-station aggregation, fault filtering, alert logging) are handled via SQL queries rather than in-memory operations, reflecting how real telemetry backends store and query time-series data at scale.
+
+---
+
+## Run Locally
+
+```bash
+git clone https://github.com/adam-elhajj/ev-telemetry-monitor.git
+cd ev-telemetry-monitor
+pip install -r requirements.txt
+
+# Run the pipeline
+python main.py
+
+# Run the full test suite with coverage
+python -m pytest tests/ -v --cov=src --cov-report=term-missing
+```
+
+## Run with Docker
+
+```bash
+docker build -t ev-telemetry-monitor .
+docker run -p 8501:8501 ev-telemetry-monitor
+```
 
 ---
 
 ## Related Projects
 
-- [GridPulse](https://github.com/adam-elhajj/gridpulse) - Autonomous EV charging fault-detection agent built with Vertex AI, Gemini 2.0, and Google Cloud Pub/Sub, Google Cloud Rapid Agent Hackathon, May 2026
+[GridPulse](https://github.com/adam-elhajj/gridpulse) - Autonomous EV charging fault-detection agent built with Vertex AI, Gemini 2.0, and Google Cloud Pub/Sub, Google Cloud Rapid Agent Hackathon, May 2026
 
 ---
 
 ## About
 
-Built by **Adam El Hajj**, ECE Co-op student, University of Waterloo. This project was developed independently.
+Built by **Adam El Hajj**, ECE Co-op student at the University of Windsor. Research Assistant at AIRC under Dr. Shahpour Alirezaee. Electrical Hardware Designer, UWindsor Rover Team.
+
+[LinkedIn](https://linkedin.com/in/adam-elhajj) · [GitHub](https://github.com/adam-elhajj) · [GridPulse](https://github.com/adam-elhajj/gridpulse)
