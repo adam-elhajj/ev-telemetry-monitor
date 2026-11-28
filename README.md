@@ -57,13 +57,13 @@ Ingests EVSE telemetry continuously, scores every reading against IEC 61851 elec
 
 ## Key Technical Decisions
 
-**Decoupled architecture**, 4 independent modules each with a single responsibility and its own test file. Mirrors production data pipeline design patterns used in industrial IoT monitoring systems.
+**Decoupled architecture**, 4 independent modules each with a single responsibility and its own test file. Uses data pipeline design patterns from industrial IoT monitoring systems.
 
-**IEC 61851 compliance**, fault thresholds (overvoltage >250V, overcurrent >32A, critical temperature >75°C) are based on the international standard for EV conductive charging systems, not arbitrary values.
+**IEC 61851-based fault thresholds** (overvoltage >250V, overcurrent >32A, critical temperature >75°C) are based on the international standard for EV conductive charging systems, not arbitrary values.
 
-**Coverage-gated CI/CD**, GitHub Actions enforces a minimum 80% test coverage threshold. Any push that drops below it fails the pipeline automatically. This ensures the codebase is always in a verified, testable state.
+**Coverage-gated CI/CD**, GitHub Actions enforces a minimum 80% test coverage threshold. Any push that drops below it fails the pipeline automatically. This keeps the codebase in a verified, testable state.
 
-**SQL-first data layer**, all analytics (per-station aggregation, fault filtering, alert logging) are handled via SQL queries rather than in-memory operations, reflecting how real telemetry backends store and query time-series data at scale.
+**SQL-first data layer**, all analytics (per-station aggregation, fault filtering, alert logging) are handled via SQL queries rather than in-memory operations, reflecting how telemetry backends store and query time-series data.
 
 ---
 
